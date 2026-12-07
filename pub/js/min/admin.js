@@ -1,6 +1,6 @@
 "use strict";
 
-(function(L, N, C, ma) {
+(function(M, N, C, ma) {
 const D = function() {
 const w = {};
 return {
@@ -62,7 +62,7 @@ return this;
 };
 };
 return w;
-}({}, L, N));
+}({}, M, N));
 D.register("2", function(w, r, G) {
 w.ie = function() {
 return !1;
@@ -71,7 +71,7 @@ w.init = function() {
 return w;
 };
 return w;
-}({}, L, N));
+}({}, M, N));
 D.register("3", function(w, r, G) {
 Number.prototype.format = function(y, q, u) {
 var d = Math.pow(10, y || 0);
@@ -112,7 +112,7 @@ y = y.substring(1);
 return y;
 };
 return w;
-}({}, L, N));
+}({}, M, N));
 D.register("4", function(w, r, G) {
 Array.prototype.indexOf || (Array.prototype.indexOf = function(y) {
 if (null == this) throw new TypeError();
@@ -125,18 +125,8 @@ for (d = 0 <= d ? d : Math.max(u - Math.abs(d), 0); d < u; d++) if (d in q && q[
 return -1;
 });
 return w;
-}({}, L, N));
+}({}, M, N));
 D.register("5", function(w, r, G) {
-G = r.JSON;
-G || (G = {
-parse: C.parseJSON,
-stringify: null
-}, r.JSON = G);
-w.parse = G.parse;
-w.stringify = G.stringify;
-return w;
-}({}, L, N));
-D.register("6", function(w, r, G) {
 w.trim = function(y, q) {
 for (q || (q = " \n"); y && -1 !== q.indexOf(y.charAt(0)); ) y = y.substring(1);
 for (;y && -1 !== q.indexOf(y.slice(-1)); ) y = y.substring(0, y.length - 1);
@@ -182,8 +172,8 @@ return l;
 };
 }();
 return w;
-}({}, L, N));
-D.register("1a", function(w, r, G) {
+}({}, M, N));
+D.register("19", function(w, r, G) {
 function y(q) {
 return function(u, d) {
 let b = u[q] || 0;
@@ -205,8 +195,8 @@ w.rect = function(q) {
 return q.getBoundingClientRect();
 };
 return w;
-}({}, L, N));
-D.register("7", function(w, r, G) {
+}({}, M, N));
+D.register("6", function(w, r, G) {
 function y(c, e, n) {
 function m() {
 t();
@@ -279,7 +269,7 @@ return this;
 };
 }
 function d(c, e, n) {
-const m = D.require("1a").el;
+const m = D.require("19").el;
 c = C('<div class="notice notice-' + c + ' loco-notice inline"></div>').prependTo(C("#loco-notices"));
 const t = C(m("p"));
 n = C(m("span")).text(n);
@@ -348,8 +338,8 @@ setTimeout(f, 1e3);
 return w;
 };
 return w;
-}({}, L, N));
-D.register("8", function(w, r, G) {
+}({}, M, N));
+D.register("7", function(w, r, G) {
 function y(m) {
 let t = C("<pre>" + m + "</pre>").text();
 t && (t = t.replace(/[\r\n]+/g, "\n").replace(/(^|\n)\s+/g, "$1").replace(/\s+$/, ""));
@@ -361,10 +351,10 @@ return (m = m.split(/[\r\n]/)[0]) ? (m = m.replace(/ +in +\S+ on line \d+/, ""),
 m = m.replace(/^[()! ]+Fatal error:\s*/, "")) : e._("Server returned invalid data");
 }
 function u(m) {
-if (!c) return D.require("7").error("Session disconnected. Retry after reconnect"), 
+if (!c) return D.require("6").error("Session disconnected. Retry after reconnect"), 
 p(), "";
 const t = a[m] || "";
-"" === t && D.require("7").error('No nonce for "' + m + '"');
+"" === t && D.require("6").error('No nonce for "' + m + '"');
 return t;
 }
 function d(m, t, z) {
@@ -383,18 +373,18 @@ function f(m, t, z, B) {
 function A(F, H, I) {
 if ("abort" !== H) {
 if (401 === F.status) c = !1, v(""), x(), p(), E.error("Session disconnected. Retry after reconnect"); else {
-var M = e || {
+var L = e || {
 _: function(ka) {
 return ka;
 }
 }, P = F.status || 0, J = F.responseText || "", Q = y(J), W = F.getResponseHeader("Content-Type") || "Unknown type", X = F.getResponseHeader("Content-Length") || J.length;
-"success" === H && I ? E.error(I) : (E.error(q(Q) + ".\n" + M._("Check console output for debugging information")), 
+"success" === H && I ? E.error(I) : (E.error(q(Q) + ".\n" + L._("Check console output for debugging information")), 
 E.log("Ajax failure for " + m, {
 status: P,
 error: H,
 message: I,
 output: J
-}), "parsererror" === H && (I = "Response not JSON"), E.log([ M._("Provide the following text when reporting a problem") + ":", "----", "Status " + P + ' "' + (I || M._("Unknown error")) + '" (' + W + " " + X + " bytes)", Q, "====" ].join("\n")));
+}), "parsererror" === H && (I = "Response not JSON"), E.log([ L._("Provide the following text when reporting a problem") + ":", "----", "Status " + P + ' "' + (I || L._("Unknown error")) + '" (' + W + " " + X + " bytes)", Q, "====" ].join("\n")));
 }
 z && z.call && z(F, H, I);
 n = F;
@@ -402,11 +392,11 @@ n = F;
 }
 B.url = g;
 B.dataType = "json";
-const E = D.require("7").clear();
+const E = D.require("6").clear();
 n = null;
 return C.ajax(B).fail(A).done(function(F, H, I) {
-const M = F && F.data, P = F && F.notices, J = P && P.length;
-!M || F.error ? A(I, H, F && F.error && F.error.message) : t && t(M, H, I);
+const L = F && F.data, P = F && F.notices, J = P && P.length;
+!L || F.error ? A(I, H, F && F.error && F.error.message) : t && t(L, H, I);
 for (F = -1; ++F < J; ) E.raise(P[F]);
 });
 }
@@ -460,11 +450,11 @@ return n;
 w.strip = y;
 w.parse = q;
 w.submit = function(m, t, z) {
-function B(I, M) {
-M.disabled ? M.setAttribute("data-was-disabled", "true") : M.disabled = !0;
+function B(I, L) {
+L.disabled ? L.setAttribute("data-was-disabled", "true") : L.disabled = !0;
 }
-function A(I, M) {
-M.getAttribute("data-was-disabled") || (M.disabled = !1);
+function A(I, L) {
+L.getAttribute("data-was-disabled") || (L.disabled = !1);
 }
 function E(I) {
 I.find(".button-primary").removeClass("loading");
@@ -483,12 +473,12 @@ I.find("select").each(B);
 I.find("textarea").each(B);
 I.addClass("disabled loading");
 })(F);
-return f(m.route.value, function(I, M, P) {
+return f(m.route.value, function(I, L, P) {
 E(F);
-t && t(I, M, P);
-}, function(I, M, P) {
+t && t(I, L, P);
+}, function(I, L, P) {
 E(F);
-z && z(I, M, P);
+z && z(I, L, P);
 }, {
 type: m.method,
 data: H
@@ -523,8 +513,8 @@ a[m] = t;
 return w;
 };
 return w;
-}({}, L, N));
-D.register("1b", {
+}({}, M, N));
+D.register("1a", {
 arab: 1,
 aran: 1,
 hebr: 1,
@@ -596,9 +586,9 @@ ydd: 1,
 yi: 1,
 yih: 1
 });
-D.register("9", function(w, r, G) {
+D.register("8", function(w, r, G) {
 function y() {}
-const q = D.require("1b");
+const q = D.require("1a");
 let u;
 w.init = function() {
 return new y();
@@ -649,8 +639,8 @@ return !!q[String(this.lang).toLowerCase()];
 };
 r = null;
 return w;
-}({}, L, N));
-D.register("1c", {
+}({}, M, N));
+D.register("1b", {
 "á": "a",
 "à": "a",
 "ă": "a",
@@ -1062,7 +1052,7 @@ D.register("1c", {
 "ӣ": "и",
 "ӯ": "у"
 });
-D.register("a", function(w, r, G) {
+D.register("9", function(w, r, G) {
 w.init = function() {
 function y(a) {
 return p[a] || a;
@@ -1115,7 +1105,7 @@ k = "";
 f = [];
 }
 let h = [], f = [], k = "";
-const l = /[^a-z0-9]/g, p = D.require("1c"), x = /\s+/, v = /^[\d\p{L}]+/u, g = /^[^\d\p{L}]+/u;
+const l = /[^a-z0-9]/g, p = D.require("1b"), x = /\s+/, v = /^[\d\p{L}]+/u, g = /^[^\d\p{L}]+/u;
 return {
 split: u,
 find: function(a, c) {
@@ -1124,8 +1114,8 @@ let E = -1, F = 0;
 a: for (;++E < B; ) {
 const H = z[E], I = H && H.length;
 if (I) {
-b: for (let M = 0; M < t; M++) {
-const P = m[M];
+b: for (let L = 0; L < t; L++) {
+const P = m[L];
 for (let J = 0; J < I; J++) if (0 === H[J].indexOf(P)) continue b;
 continue a;
 }
@@ -1167,8 +1157,8 @@ return [];
 };
 };
 return w;
-}({}, L, N));
-D.register("b", function(w, r, G) {
+}({}, M, N));
+D.register("a", function(w, r, G) {
 w.listen = function(y, q) {
 function u() {
 v[f ? "show" : "hide"]();
@@ -1232,8 +1222,8 @@ k && clearTimeout(k);
 };
 };
 return w;
-}({}, L, N));
-D.register("c", function(w, r, G) {
+}({}, M, N));
+D.register("b", function(w, r, G) {
 function y(b, h) {
 return "function" == typeof b ? b.call(h) : b;
 }
@@ -1390,12 +1380,12 @@ l.preventDefault();
 return !1;
 });
 b = C.extend({}, C.fn.tipsy.defaults, b);
-b.live || this.each(function() {
+this.each(function() {
 h(this);
 });
 if ("manual" != b.trigger) {
-let l = b.live ? "live" : "bind", p = "hover" == b.trigger ? "mouseleave" : "blur";
-this[l]("hover" == b.trigger ? "mouseenter" : "focus", f)[l](p, k);
+const l = "hover" == b.trigger ? "mouseleave" : "blur";
+this.on("hover" == b.trigger ? "mouseenter" : "focus", f).on(l, k);
 }
 return this;
 };
@@ -1407,7 +1397,6 @@ fade: !1,
 fallback: "",
 gravity: "n",
 html: !1,
-live: !1,
 offset: 0,
 opacity: .8,
 title: "title",
@@ -1435,11 +1424,11 @@ return f + (k ? k : "");
 };
 };
 return w;
-}({}, L, N));
-D.register("28", function(w, r, G) {
+}({}, M, N));
+D.register("27", function(w, r, G) {
 function y() {}
 let q, u;
-const d = D.require("1b");
+const d = D.require("1a");
 w.init = function() {
 return new y();
 };
@@ -1492,8 +1481,8 @@ return !!d[String(this.script || this.lang).toLowerCase()];
 };
 r = null;
 return w;
-}({}, L, N));
-D.register("29", function(w, r, G) {
+}({}, M, N));
+D.register("28", function(w, r, G) {
 function y(b) {
 r.console && console.error && console.error(b);
 }
@@ -1525,8 +1514,8 @@ const h = /function (\w+)\(/.exec(b.toString());
 b.prototype._validate(h && h[1] || "Object");
 };
 return w;
-}({}, L, N));
-D.register("30", function(w, r, G) {
+}({}, M, N));
+D.register("2f", function(w, r, G) {
 let y = 0, q = r.requestAnimationFrame, u = r.cancelAnimationFrame;
 if (!q || !u) for (const b in {
 ms: 1,
@@ -1563,8 +1552,8 @@ l = null;
 };
 };
 return w;
-}({}, L, N));
-D.register("2d", function(w, r, G) {
+}({}, M, N));
+D.register("2c", function(w, r, G) {
 function y(p, x, v, g) {
 if (d) {
 const a = v;
@@ -1673,9 +1662,9 @@ return !0;
 };
 t[h] = function(E) {
 let F, H;
-null == m || k(E, function(I, M) {
-F = B[I] - M.clientX;
-H = A[I] - M.clientY;
+null == m || k(E, function(I, L) {
+F = B[I] - L.clientX;
+H = A[I] - L.clientY;
 });
 if (H && Math.abs(H) > Math.abs(F)) return n = !0;
 F && (n = !0, p.scrollLeft = Math.max(0, m + F));
@@ -1702,8 +1691,8 @@ p.style["-ms-scroll-snap-type"] = "mandatory", p.style["-ms-scroll-chaining"] = 
 scroll: function(E, F, H) {
 c();
 let I = p.scrollLeft;
-const M = E > I ? 1 : -1, P = Math[1 === M ? "min" : "max"], J = Math.round(16 * F * M);
-return e = D.require("30").loop(function(Q) {
+const L = E > I ? 1 : -1, P = Math[1 === L ? "min" : "max"], J = Math.round(16 * F * L);
+return e = D.require("2f").loop(function(Q) {
 Q && (I = Math.max(0, P(E, I + J)), p.scrollLeft = I, E === I && (c(), H && H(I)));
 }, p);
 }
@@ -1727,8 +1716,8 @@ for (var v = -1; ++v < p.length; ) x(v, p[v]);
 return new Date().getTime();
 };
 return w;
-}({}, L, N));
-D.register("31", function(w, r, G) {
+}({}, M, N));
+D.register("30", function(w, r, G) {
 w.init = function(y) {
 function q() {
 h.style.top = String(-y.scrollTop) + "px";
@@ -1763,8 +1752,8 @@ C(b).removeClass("has-mirror");
 };
 };
 return w;
-}({}, L, N));
-D.register("23", function(w, r, G) {
+}({}, M, N));
+D.register("22", function(w, r, G) {
 function y(d, b) {
 d = q[d] || [];
 b = b && r[b];
@@ -1831,8 +1820,8 @@ w.css = function(d, b) {
 G.getElementById(b) || C("<link />").attr("rel", "stylesheet").attr("href", d).attr("id", b).appendTo(G.head);
 };
 return w;
-}({}, L, N));
-D.register("10", function(w, r, G) {
+}({}, M, N));
+D.register("f", function(w, r, G) {
 function y(l, p) {
 l.setReadOnly(!1);
 l.on("change", function(x, v) {
@@ -2030,7 +2019,7 @@ w.init = function(l, p, x) {
 let v, g = !1, a = x || k, c = l.parentNode, e = c.appendChild(G.createElement("div"));
 C(c).addClass("has-proxy has-ace");
 var n = r.loco;
-x = D.require("23");
+x = D.require("22");
 n = n && n.aceUrl || x.stat("/lib/ace.min.js");
 x.load(n, function(m) {
 if (e) {
@@ -2098,8 +2087,8 @@ f = p;
 return w;
 };
 return w;
-}({}, L, N));
-D.register("32", function(w, r, G) {
+}({}, M, N));
+D.register("31", function(w, r, G) {
 function y(b, h) {
 function f() {
 return h.val(b.getContent());
@@ -2126,7 +2115,7 @@ b.setMode("readonly");
 }
 let d = 0;
 w.load = function(b) {
-const h = D.require("23");
+const h = D.require("22");
 h.css(h.stat("/css/lib/tinymce.css"), "tinymce-css");
 h.load(h.stat("/lib/tinymce.min.js"), b, "tinymce");
 return w;
@@ -2211,7 +2200,7 @@ init_instance_callback: k
 return {
 val: function(B) {
 B = f(B);
-null == l ? (b.value = B, console.log(".EARLY => .val( " + B), C(c).html(B)) : l.getContent() !== B && l.setContent(B);
+null == l ? (b.value = B, C(c).html(B)) : l.getContent() !== B && l.setContent(B);
 h && h.val(B);
 return this;
 },
@@ -2243,8 +2232,8 @@ return this;
 };
 };
 return w;
-}({}, L, N));
-D.register("33", function(w, r, G) {
+}({}, M, N));
+D.register("32", function(w, r, G) {
 w.init = function(y, q) {
 function u(a) {
 x !== a && (g.textContent = a.format(0), x = a, a = 0 === a ? "empty" : 0 === q || a < q ? "lt" : q === a ? "eq" : "gt", 
@@ -2263,7 +2252,7 @@ p = "";
 x = -1;
 u(y.val().length);
 }
-const f = D.require("1a"), k = C(y.parent()).on("changing", b);
+const f = D.require("19"), k = C(y.parent()).on("changing", b);
 let l, p, x, v = f.el("div"), g = v.appendChild(f.el("span"));
 k.append(v);
 d(q);
@@ -2280,8 +2269,8 @@ a && v && v.parentNode === a && (k.off("changing", b), a.removeChild(v));
 };
 };
 return w;
-}({}, L, N));
-D.register("2e", function(w, r, G) {
+}({}, M, N));
+D.register("2d", function(w, r, G) {
 function y(d) {
 function b() {
 g && (p.off("input", h), g = !1);
@@ -2380,7 +2369,7 @@ return this;
 };
 r.focus = function() {
 const d = this.p;
-d ? d.focus() : C(this.e).focus();
+d ? d.focus() : C(this.e).trigger("focus");
 };
 r.focused = function() {
 return u && u === this.el;
@@ -2424,7 +2413,7 @@ return this;
 };
 r.setInvs = function(d, b) {
 const h = this.i || !1;
-if (b || h !== d) this._i && (this._i.kill(), delete this._i), (b = this.p) && b.invs ? b.invs(d) : d && (this._i = D.require("31").init(this.e)), 
+if (b || h !== d) this._i && (this._i.kill(), delete this._i), (b = this.p) && b.invs ? b.invs(d) : d && (this._i = D.require("30").init(this.e)), 
 this.i = d;
 return this;
 };
@@ -2433,7 +2422,7 @@ return this.i || !1;
 };
 r.setMode = function(d) {
 let b = this.p, h = this.i || !1;
-d !== (this.m || "") && (this.m = d, b && b.kill(), this.p = b = "code" === d ? D.require("10").init(this.e, this.l, this["%"]) : "html" === d ? D.require("32").init(this.e, this.l) : null, 
+d !== (this.m || "") && (this.m = d, b && b.kill(), this.p = b = "code" === d ? D.require("f").init(this.e, this.l, this["%"]) : "html" === d ? D.require("31").init(this.e, this.l) : null, 
 this.setInvs(h, !0), u && this.focus());
 return this;
 };
@@ -2456,7 +2445,7 @@ d && d.resize && d.resize();
 };
 r.counter = function(d) {
 let b = this.c;
-b ? b.ping(d) : this.c = D.require("33").init(this, d);
+b ? b.ping(d) : this.c = D.require("32").init(this, d);
 d = String(d || "0");
 "0" === d ? this.e.removeAttribute("maxlength") : d !== this.e.getAttribute("maxlength") && this.e.setAttribute("maxlength", d);
 return this;
@@ -2466,8 +2455,8 @@ const d = this.c;
 d && (d.kill(), this.c = null, this.e.removeAttribute("maxlength"));
 };
 return w;
-}({}, L, N));
-D.register("2f", function(w, r, G) {
+}({}, M, N));
+D.register("2e", function(w, r, G) {
 function y(g) {
 const a = r.console;
 a && a.error && a.error(g);
@@ -2555,16 +2544,16 @@ let m = [], t = [], z = [], B = [];
 if (g) this.ds = g, this.idxs = t, this._idxs = null; else if (!(g = this.ds)) throw Error("No datasource");
 n.css.push("wg-thead");
 e.css.push("wg-tbody");
-g.eachCol(function(M, P, J) {
-z[M] = c + "-col-" + P;
-B[M] = J || P;
+g.eachCol(function(L, P, J) {
+z[L] = c + "-col-" + P;
+B[L] = J || P;
 });
 var A = q();
 let E = -1, F = z.length, H = q("wg-cols"), I = n.splitx.apply(n, z);
 for (;++E < F; ) I[E].header(B[E]), H.appendChild(A.cloneNode(!1)).setAttribute("for", z[E]);
-g.eachRow(function(M, P, J) {
-m[M] = new p(M, P, J);
-t[M] = M;
+g.eachRow(function(L, P, J) {
+m[L] = new p(L, P, J);
+t[L] = L;
 });
 this.rows = m;
 this.cols = H;
@@ -2712,7 +2701,7 @@ this;
 e = c.cells();
 C(e).addClass("selected");
 this.r = g;
-a || (n = m.scrollY(), C(this.root).focus(), n !== m.scrollY() && m.scrollY(n));
+a || (n = m.scrollY(), C(this.root).trigger("focus"), n !== m.scrollY() && m.scrollY(n));
 m.scrollTo(e[0], !0);
 this.w.fire("wgRowSelect", [ g, c.data() ]);
 return this;
@@ -2876,8 +2865,8 @@ g.parentNode.removeChild(g);
 for (g = a.length; 0 !== g--; ) a[g].destroy();
 };
 return w;
-}({}, L, N));
-D.register("2a", function(w, r, G) {
+}({}, M, N));
+D.register("29", function(w, r, G) {
 function y(e, n) {
 var m = e.id;
 let t = m && v[m], z = t && t.parent();
@@ -2953,12 +2942,12 @@ this.css = t.concat("wg-cell");
 v[n] = this;
 this.clear();
 }
-const k = D.include("2c") || D.require("2"), l = D.require("1a"), p = l.top, x = l.left, v = {};
+const k = D.include("2b") || D.require("2"), l = D.require("19"), p = l.top, x = l.left, v = {};
 let g, a = 0, c = !1;
 w.init = function(e) {
 const n = new f(e);
 n.redraw();
-D.require("2d").ok(function(m) {
+D.require("2c").ok(function(m) {
 m.dragger(e, u);
 });
 C(e).on("mousedown", q);
@@ -3142,13 +3131,13 @@ m.reload(e, n);
 t !== n && this.restyle();
 } else this.length && this.clear(), t = l.el("textarea"), t.setAttribute("wrap", "virtual"), 
 t.setAttribute("autocomplete", "off"), t.setAttribute("id", "wg" + String(++a)), 
-t.value = e, this.contents(t), m = D.require("2e")._new(t)[n ? "enable" : "disable"](), 
+t.value = e, this.contents(t), m = D.require("2d")._new(t)[n ? "enable" : "disable"](), 
 h(this, t), this.field = m, this.restyle();
 this.lang || this.locale("en");
 return m;
 };
 r.locale = function(e) {
-e = D.require("28").cast(e);
+e = D.require("27").cast(e);
 return this._locale(String(e), e.isRTL());
 };
 r._locale = function(e, n, m) {
@@ -3221,7 +3210,7 @@ this.body.scrollTop = e;
 };
 r.tabulate = function(e) {
 let n = this.table;
-n ? n.clear() : n = D.require("2f").create(this);
+n ? n.clear() : n = D.require("2e").create(this);
 n.init(e);
 return this.table = n;
 };
@@ -3244,8 +3233,8 @@ scrollTop: t
 };
 r.navigize = function(e, n) {
 function m(H) {
-const I = B[H], M = z[H], P = C(I.el).show();
-M.addClass("active");
+const I = B[H], L = z[H], P = C(I.el).show();
+L.addClass("active");
 E = H;
 F.data("idx", H);
 I.fire("wgTabSelect", [ H ]);
@@ -3260,9 +3249,9 @@ const I = C(H.target).data("idx");
 if (null == I) return !0;
 if (null != E) {
 {
-const M = z[E];
+const L = z[E];
 C(B[E].el).hide();
-M.removeClass("active");
+L.removeClass("active");
 }
 }
 m(I);
@@ -3286,8 +3275,8 @@ if (e) return C(e).data("idx");
 };
 r = null;
 return w;
-}({}, L, N));
-D.register("1d", function(w, r, G) {
+}({}, M, N));
+D.register("1c", function(w, r, G) {
 function y(a, c) {
 a.stopPropagation();
 p = c;
@@ -3306,7 +3295,7 @@ return c.join(" ");
 function d(a, c, e) {
 c = C(a.title(c).parentNode);
 let n = c.find("span.lang");
-e ? (e = D.require("28").cast(e), n.length || (n = C("<span></span>").prependTo(c)), 
+e ? (e = D.require("27").cast(e), n.length || (n = C("<span></span>").prependTo(c)), 
 n.attr("lang", e.lang).attr("class", e.getIcon() || "lang region region-" + (e.region || "zz").toLowerCase())) : (n.remove(), 
 e = "en");
 a.locale(e);
@@ -3329,7 +3318,7 @@ function f() {
 this.dirty = 0;
 }
 D.require("3");
-const k = D.require("6").html, l = D.require("6").sprintf;
+const k = D.require("5").html, l = D.require("5").sprintf;
 let p, x;
 w.extend = function(a) {
 return a.prototype = new f();
@@ -3345,7 +3334,7 @@ a.innerHTML = e.replace(c, "data-x-loco-$1=");
 const n = a.textContent.trim();
 return n ? n.replace("data-x-loco-", "") : e.trim();
 };
-}(), g = f.prototype = D.require("29").init([ "getListColumns", "getListHeadings", "getListEntry" ], [ "editable", "t" ]);
+}(), g = f.prototype = D.require("28").init([ "getListColumns", "getListHeadings", "getListEntry" ], [ "editable", "t" ]);
 g.init = function() {
 this.$t = null;
 this.localise();
@@ -3382,7 +3371,7 @@ function c(n) {
 e.redraw(!0, n);
 return !0;
 }
-const e = D.require("2a").init(a);
+const e = D.require("29").init(a);
 C(r).on("resize", c);
 this.redraw = c;
 C(a).on("wgFocus wgBlur", y);
@@ -3753,7 +3742,7 @@ A.unsave(a, ha);
 }
 const A = this;
 var E = a.isHTML();
-const F = A.inv || !1, H = this.fmt || null, I = a.format() || null, M = a.is(A.active), P = A.sourceCell, J = A.targetCell, Q = A.contextCell, W = A.commentCell, X = A.editable.target, ka = A.editable.source, oa = A.editable.context, pa = A.sourceLocale, la = A.targetLocale, da = A.labels;
+const F = A.inv || !1, H = this.fmt || null, I = a.format() || null, L = a.is(A.active), P = A.sourceCell, J = A.targetCell, Q = A.contextCell, W = A.commentCell, X = A.editable.target, ka = A.editable.source, oa = A.editable.context, pa = A.sourceLocale, la = A.targetLocale, da = A.labels;
 let ha = 0, ba = A.mode, ia = p;
 A.html !== E && (A.html = E, "code" !== A.mode && (ba = E ? "html" : "", A.setMode(ba)));
 A.active = a;
@@ -3763,7 +3752,7 @@ J && la && (ha = J.navigated() || 0, m(P, J, la, ha));
 W && B(W);
 ia && (ia.exists() || (ia = ia.parent()), (E = ia.editable()) && E.focus());
 H !== I && (this.fmt = I);
-M || A.fire("poSelected", [ a, ha ]);
+L || A.fire("poSelected", [ a, ha ]);
 };
 g.unloadActive = function() {
 function a(e) {
@@ -3881,8 +3870,8 @@ g.validate = function(a) {
 return 0;
 };
 return w;
-}({}, L, N));
-D.register("1e", function(w, r, G) {
+}({}, M, N));
+D.register("1d", function(w, r, G) {
 w.init = function() {
 const y = /%([1-9]\d*\$)?[s%]/, q = /%([1-9]\d*\$)?(?:'.|[-+0 ])*\d*(?:\.\d+)?(.|$)/g;
 return {
@@ -3920,14 +3909,14 @@ return y.test(u);
 };
 };
 return w;
-}({}, L, N));
-D.register("d", function(w, r, G) {
+}({}, M, N));
+D.register("c", function(w, r, G) {
 function y() {
 this.init();
 }
 function q(f) {
 f = C('<button type="button" class="button button-small icon icon-' + f + ' hastip"></button>');
-D.require("c").init(f);
+D.require("b").init(f);
 return f;
 }
 function u(f) {
@@ -3943,7 +3932,7 @@ f.fire("poHint");
 });
 }
 function b(f, k) {
-return D.require("6").vsprintf(f, k);
+return D.require("5").vsprintf(f, k);
 }
 w.init = function(f) {
 const k = new y();
@@ -3965,7 +3954,7 @@ k.commentCell = g;
 k.editable.source = !1;
 return k;
 };
-r = y.prototype = D.require("1d").extend(y);
+r = y.prototype = D.require("1c").extend(y);
 r.getListHeadings = function() {
 const f = this.t(), k = [ f._x("Source text", "Editor") ];
 this.targetLocale && (k[1] = f._x("Translation", "Editor"));
@@ -4061,7 +4050,7 @@ r.validateMessagePrintf = function(f, k) {
 const l = f.format();
 if ("no-" === l.substring(0, 3)) return 0;
 const p = f.msgid(), x = f.msgidPlural();
-null == h && (h = D.require("1e").init());
+null == h && (h = D.require("1d").init());
 var v = h;
 if (!("" !== l || v.sniff(p) || "" !== x && v.sniff(x))) return 0;
 let g = 0, a = v.parse(p);
@@ -4094,8 +4083,8 @@ return g;
 r.handle = {};
 let h;
 return w;
-}({}, L, N));
-D.register("e", function(w, r, G) {
+}({}, M, N));
+D.register("d", function(w, r, G) {
 const y = {
 copy: 66,
 clear: 75,
@@ -4166,8 +4155,8 @@ for (const k in u) f[k] = !1;
 };
 };
 return w;
-}({}, L, N));
-D.register("1f", function(w, r, G) {
+}({}, M, N));
+D.register("1e", function(w, r, G) {
 function y() {
 this.reIndex([]);
 }
@@ -4246,8 +4235,8 @@ r.join = function(q) {
 return [].join.call(this, q);
 };
 return w;
-}({}, L, N));
-D.register("20", function(w, r, G) {
+}({}, M, N));
+D.register("1f", function(w, r, G) {
 function y(q, u) {
 var d = new RegExp("^.{0," + (q - 1) + "}[" + u + "]"), b = new RegExp("^[^" + u + "]+");
 return function(h, f) {
@@ -4307,8 +4296,8 @@ return "#: " + p;
 };
 };
 return w;
-}({}, L, N));
-D.register("2b", function(w, r, G) {
+}({}, M, N));
+D.register("2a", function(w, r, G) {
 function y() {
 this.length = 0;
 }
@@ -4329,13 +4318,13 @@ for (var u = -1, d = this.length; ++u < d; ) q(u, this[u]);
 return this;
 };
 return w;
-}({}, L, N));
-D.register("21", function(w, r, G) {
+}({}, M, N));
+D.register("20", function(w, r, G) {
 function y() {}
 w.extend = function(q) {
 return q.prototype = new y();
 };
-r = y.prototype = D.require("29").init([ "load" ]);
+r = y.prototype = D.require("28").init([ "load" ]);
 r.row = function(q) {
 return this.rows[q];
 };
@@ -4353,16 +4342,16 @@ this.loc = null;
 return q;
 };
 r.locale = function(q) {
-null == q ? q = this.loc : this.loc = q = D.require("28").cast(q);
+null == q ? q = this.loc : this.loc = q = D.require("27").cast(q);
 return q;
 };
 r.source = function(q) {
-null == q ? q = this.src || D.require("28").cast({
+null == q ? q = this.src || D.require("27").cast({
 lang: "en",
 label: "English",
 nplurals: 2,
 pluraleq: "n!=1"
-}) : this.src = q = D.require("28").cast(q);
+}) : this.src = q = D.require("27").cast(q);
 return q;
 };
 r.each = function(q) {
@@ -4400,14 +4389,14 @@ this.rows.sort(q);
 return this;
 };
 r.export = function() {
-const q = this.rows, u = q.length, d = D.require("2b").init();
+const q = this.rows, u = q.length, d = D.require("2a").init();
 let b = -1;
 for (;++b < u; ) d.push(q[b]);
 return d;
 };
 return w;
-}({}, L, N));
-D.register("22", function(w, r, G) {
+}({}, M, N));
+D.register("21", function(w, r, G) {
 function y(d, b, h) {
 if (null == h) return d[b] || "";
 d[b] = h || "";
@@ -4601,8 +4590,8 @@ this.htm = d;
 };
 r = null;
 return w;
-}({}, L, N));
-D.register("f", function(w, r, G) {
+}({}, M, N));
+D.register("e", function(w, r, G) {
 function y(f) {
 return {
 "Project-Id-Version": "PACKAGE VERSION",
@@ -4628,7 +4617,7 @@ const k = r.console;
 k && k.error && k.error(f.message || String(f));
 }
 function d(f) {
-return D.require("20").create(f);
+return D.require("1f").create(f);
 }
 function b(f) {
 this.locale(f);
@@ -4642,9 +4631,9 @@ this.msg = [ k || "" ];
 w.create = function(f) {
 return new b(f);
 };
-G = D.require("21").extend(b);
+G = D.require("20").extend(b);
 G.clear = function() {
-this.rows = D.require("1f").init();
+this.rows = D.require("1e").init();
 this.length = 0;
 return this;
 };
@@ -4737,7 +4726,7 @@ c && (l.push(e.cat(a, v, g)), l.push(""));
 });
 return l.join("\n");
 };
-G = D.require("22").extend(h);
+G = D.require("21").extend(h);
 G.msgid = function() {
 return this.src[0];
 };
@@ -4790,8 +4779,8 @@ f[k] = l);
 return f;
 };
 return w;
-}({}, L, N));
-D.register("11", function(w, r, G) {
+}({}, M, N));
+D.register("10", function(w, r, G) {
 w.init = function(y, q) {
 function u() {
 return f || (f = C('<div id="loco-po-ref"></div>').dialog({
@@ -4833,8 +4822,8 @@ y.ajax.post("fsReference", k, b, d);
 };
 };
 return w;
-}({}, L, N));
-D.register("12", function(w, r, G) {
+}({}, M, N));
+D.register("11", function(w, r, G) {
 function y() {
 this.inf = {};
 }
@@ -4976,8 +4965,8 @@ return (d || (d = q())).sniff(b);
 };
 let d;
 return w;
-}({}, L, N));
-D.register("13", function(w, r, G) {
+}({}, M, N));
+D.register("12", function(w, r, G) {
 function y(q) {
 this.api = q;
 this.chars = 0;
@@ -5058,8 +5047,8 @@ if (!A) return !0;
 c++;
 const E = q.row(B.id), F = B.source;
 let H = 0;
-E.each(function(I, M, P) {
-A !== P && (F === M || 1 < I && E.source(null, 1) === F) && (E.translate(A, I), 
+E.each(function(I, L, P) {
+A !== P && (F === L || 1 < I && E.source(null, 1) === F) && (E.translate(A, I), 
 H++, n++);
 });
 H && p("each", [ E ]);
@@ -5131,8 +5120,8 @@ return c;
 };
 };
 return w;
-}({}, L, N));
-D.register("14", function(w, r, G) {
+}({}, M, N));
+D.register("13", function(w, r, G) {
 function y() {}
 w.create = function(q) {
 (y.prototype = new q()).batch = function(u, d, b, h) {
@@ -5161,14 +5150,14 @@ return p.promise();
 return new y();
 };
 return w;
-}({}, L, N));
-D.register("24", {
+}({}, M, N));
+D.register("23", {
 bel: [ "be" ],
 zh: [ "zh", "zh-cn", "zh-tw" ],
 he: [ "iw" ],
 jv: [ "jw" ]
 });
-D.register("15", function(w, r, G) {
+D.register("14", function(w, r, G) {
 function y() {}
 w.create = function(q) {
 q = y.prototype = new q();
@@ -5185,7 +5174,7 @@ return "Error " + u.error.code + ": " + d.join(";");
 return "";
 };
 q.getLangMap = function() {
-return D.require("24");
+return D.require("23");
 };
 q.batch = function(u, d, b, h) {
 function f(v) {
@@ -5214,12 +5203,12 @@ f([]);
 return new y();
 };
 return w;
-}({}, L, N));
-D.register("25", {
+}({}, M, N));
+D.register("24", {
 zh: [ "zh", "zh-cn", "zh-tw" ],
 pt: [ "pt", "pt-pt", "pt-br" ]
 });
-D.register("16", function(w, r, G) {
+D.register("15", function(w, r, G) {
 function y() {}
 w.create = function(q) {
 q = y.prototype = new q();
@@ -5236,7 +5225,7 @@ q.maxChr = function() {
 return 1e3;
 };
 q.getLangMap = function() {
-return D.require("25");
+return D.require("24");
 };
 q.batch = function(u, d, b, h) {
 function f(v) {
@@ -5271,8 +5260,8 @@ f([]);
 return new y();
 };
 return w;
-}({}, L, N));
-D.register("26", {
+}({}, M, N));
+D.register("25", {
 bel: [ "be" ],
 nn: [ "no" ],
 pt: [ "pt", "pt-pt" ],
@@ -5285,7 +5274,7 @@ zh: [ "zh-hans", "zh-hant" ],
 "zh-sg": [ "zh-hans" ],
 "zh-tw": [ "zh-hant" ]
 });
-D.register("17", function(w, r, G) {
+D.register("16", function(w, r, G) {
 function y() {}
 w.create = function(q) {
 q = y.prototype = new q();
@@ -5299,7 +5288,7 @@ q.maxChr = function() {
 return 1e4;
 };
 q.getLangMap = function() {
-return D.require("26");
+return D.require("25");
 };
 q.region = function() {
 return this.param("region") || "global";
@@ -5339,11 +5328,11 @@ f([]);
 return new y();
 };
 return w;
-}({}, L, N));
-D.register("18", function(w, r, G) {
+}({}, M, N));
+D.register("17", function(w, r, G) {
 w.init = function(y) {
 function q() {
-M || (A.on("click", l), M = C('<div id="loco-fs-creds"></div>').dialog({
+L || (A.on("click", l), L = C('<div id="loco-fs-creds"></div>').dialog({
 dialogClass: "request-filesystem-credentials-dialog loco-modal",
 minWidth: 580,
 modal: !0,
@@ -5352,7 +5341,7 @@ closeOnEscape: !0
 }).on("change", 'input[name="connection_type"]', function() {
 this.checked && C("#ssh-keys").toggleClass("hidden", "ssh" !== C(this).val());
 }));
-return M;
+return L;
 }
 function u() {
 F && (d(C(a)), F = !1);
@@ -5368,11 +5357,11 @@ C(this).addClass("jshide");
 });
 }
 function b() {
-if (n) return M && M.dialog("close"), u(), C(y).find('button[type="submit"]').attr("disabled", !1), 
+if (n) return L && L.dialog("close"), u(), C(y).find('button[type="submit"]').prop("disabled", !1), 
 C(r).triggerHandler("resize"), g && g(!0), !0;
-t && M ? (F || (C(a).removeClass("jshide").hide().fadeIn(500), F = !0), H && (d(C(E)), 
+t && L ? (F || (C(a).removeClass("jshide").hide().fadeIn(500), F = !0), H && (d(C(E)), 
 H = !1)) : u();
-C(y).find('input[type="submit"]').attr("disabled", !0);
+C(y).find('input[type="submit"]').prop("disabled", !0);
 g && g(!1);
 return !1;
 }
@@ -5392,12 +5381,12 @@ return !1;
 }
 function k(J) {
 J.preventDefault();
-M.dialog("close");
+L.dialog("close");
 return !1;
 }
 function l(J) {
 J.preventDefault();
-M.dialog("open").find('input[name="connection_type"]').change();
+L.dialog("open").find('input[name="connection_type"]').trigger("change");
 return !1;
 }
 function p(J) {
@@ -5425,7 +5414,7 @@ e = !1;
 m.ajax.setNonce("fsConnect", B).post("fsConnect", J, p, x);
 return J;
 }
-var g, a = y, c = null, e = !1, n = !1, m = r.loco, t = y.path.value, z = y.auth.value, B = y["loco-nonce"].value, A = C(a).find("button.button-primary"), E = G.getElementById(a.id + "-warn"), F = !1, H = !1, I = "", M;
+var g, a = y, c = null, e = !1, n = !1, m = r.loco, t = y.path.value, z = y.auth.value, B = y["loco-nonce"].value, A = C(a).find("button.button-primary"), E = G.getElementById(a.id + "-warn"), F = !1, H = !1, I = "", L;
 m.notices.convert(E).stick();
 if (y.connection_type) {
 var P = {};
@@ -5467,8 +5456,8 @@ return n;
 };
 };
 return w;
-}({}, L, N));
-D.register("27", function(w, r, G) {
+}({}, M, N));
+D.register("26", function(w, r, G) {
 function y(b, h) {
 return function(f) {
 b.apply(f, h);
@@ -5498,8 +5487,8 @@ k && (h = d(h));
 return y([].sort, [ h ])(b);
 };
 return w;
-}({}, L, N));
-D.register("19", function(w, r, G) {
+}({}, M, N));
+D.register("18", function(w, r, G) {
 w.init = function(y) {
 function q(a) {
 let c = -1;
@@ -5514,7 +5503,7 @@ q(b);
 let d = 0, b, h, f;
 const k = [], l = [], p = y.getElementsByTagName("tbody")[0];
 var x = y.getElementsByTagName("thead")[0];
-const v = D.require("a").init(), g = D.require("27").sort;
+const v = D.require("9").init(), g = D.require("26").sort;
 y = C('form.loco-filter input[type="text"]', y.parentNode);
 x && C("th", x).each(function(a, c) {
 const e = c.getAttribute("data-sort-type");
@@ -5554,18 +5543,18 @@ m[e] = c;
 k[a] = m;
 v.index(a, n);
 });
-y.length && (x = y[0], y = C(x.form), 1 < k.length ? D.require("b").listen(x, u) : y.hide(), 
+y.length && (x = y[0], y = C(x.form), 1 < k.length ? D.require("a").listen(x, u) : y.hide(), 
 y.on("submit", function(a) {
 a.preventDefault();
 return !1;
 }));
 };
 return w;
-}({}, L, N));
-const T = L.loco || {}, ja = T.conf || {
+}({}, M, N));
+const T = M.loco || {}, ja = T.conf || {
 $v: []
 };
-L = D.require("1").init();
+M = D.require("1").init();
 N = ja.wplang;
 T.version = function(w) {
 return ja.$v[w || 0] || "0";
@@ -5573,41 +5562,40 @@ return ja.$v[w || 0] || "0";
 D.require("2");
 D.require("3");
 D.require("4");
-D.require("5");
-T.l10n = L;
-L.load(ja.wpl10n);
-N && L.pluraleq(N.pluraleq);
-T.string = D.require("6");
-T.notices = D.require("7").init(L);
-T.ajax = D.require("8").init(ja).localise(L);
-T.locale = D.require("9");
-T.fulltext = D.require("a");
-T.watchtext = D.require("b").listen;
-T.tooltip = D.require("c");
+T.l10n = M;
+M.load(ja.wpl10n);
+N && M.pluraleq(N.pluraleq);
+T.string = D.require("5");
+T.notices = D.require("6").init(M);
+T.ajax = D.require("7").init(ja).localise(M);
+T.locale = D.require("8");
+T.fulltext = D.require("9");
+T.watchtext = D.require("a").listen;
+T.tooltip = D.require("b");
 T.po = {
-ed: D.require("d"),
-kbd: D.require("e"),
-init: D.require("f").create,
-ace: D.require("10").strf("php"),
-ref: D.require("11")
+ed: D.require("c"),
+kbd: D.require("d"),
+init: D.require("e").create,
+ace: D.require("f").strf("php"),
+ref: D.require("10")
 };
-T.apis = D.require("12");
-T.apis.createJob = D.require("13").create;
+T.apis = D.require("11");
+T.apis.createJob = D.require("12").create;
 T.apis.providers = function() {
 return {
-_: D.require("14"),
-google: D.require("15"),
-lecto: D.require("16"),
-microsoft: D.require("17")
+_: D.require("13"),
+google: D.require("14"),
+lecto: D.require("15"),
+microsoft: D.require("16")
 };
 };
-T.fs = D.require("18");
+T.fs = D.require("17");
 C("#loco-admin.wrap table.wp-list-table").each(function(w, r) {
-D.require("19").init(r);
+D.require("18").init(r);
 });
 T.validate = function(w) {
 w = (w = /^\d+\.\d+\.\d+/.exec(w && w[0] || "")) && w[0];
-if ("2.8.10" === w) return !0;
+if ("2.8.11" === w) return !0;
 T.notices.warn("admin.js is the wrong version (" + w + "). Please empty all relevant caches and reload this page.");
 return !1;
 };

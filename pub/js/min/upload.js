@@ -50,5 +50,5 @@ return !1;
 }
 let g, c, d;
 const k = e.loco, z = (k && k.conf || {}).multipart && e.FormData && e.Blob, r = l.getElementById("loco-fs"), b = l.getElementById("loco-main");
-r && b && (g = e.loco.fs.init(r).setForm(b).listen(u), m(b).change(v).submit(y));
+r && b && (g = e.loco.fs.init(r).setForm(b).listen(u), m(b).on("change", v).on("submit", y));
 }(window, document, window.jQuery);

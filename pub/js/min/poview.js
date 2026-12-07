@@ -48,7 +48,7 @@ d !== b && (h.style.height = b < e ? String(b) + "px" : "", d = b);
 };
 }();
 n();
-c(p).resize(n);
+c(p).on("resize", n);
 c(h).on("click", function(d) {
 const e = d.target;
 if (e.hasAttribute("href")) return d.preventDefault(), C.load(e.textContent), !1;

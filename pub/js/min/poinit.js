@@ -65,7 +65,7 @@ lang: "zxx"
 });
 },
 init: function() {
-d(m).change(n);
+d(m).on("change", n);
 n();
 l.watchtext(k, function() {
 d(k.form).triggerHandler("change");

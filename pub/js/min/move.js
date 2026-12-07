@@ -20,5 +20,5 @@ a.preventDefault();
 return !1;
 }
 let h, c, d = e.getElementById("loco-fs"), b = e.getElementById("loco-main"), p = b.path.value;
-d && b && (h = k.loco.fs.init(d).setForm(b).listen(m), f(b).change(n).submit(q));
+d && b && (h = k.loco.fs.init(d).setForm(b).listen(m), f(b).on("change", n).on("submit", q));
 }(window, document, window.jQuery);

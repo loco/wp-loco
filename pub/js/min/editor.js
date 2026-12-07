@@ -224,7 +224,7 @@ if (l.isDefaultPrevented()) return !1;
 var p = l.which;
 let m = -1;
 49 <= p && 57 >= p ? m = p - 49 : 97 <= p && 105 >= p && (m = p - 97);
-return 0 <= m && 9 > m && (p = g && g.find("button.button-primary").eq(m)) && 1 === p.length ? (p.click(), 
+return 0 <= m && 9 > m && (p = g && g.find("button.button-primary").eq(m)) && 1 === p.length ? (p.trigger("click"), 
 l.preventDefault(), l.stopPropagation(), !1) : !0;
 }
 function b(l, p) {
@@ -249,7 +249,7 @@ l.text(wa);
 xa && xa.replaceWith(d('<div class="loco-api loco-api-result loco-api-' + J + '"></div>').append(d('<div class="loco-api-credit">Translated by </div>').append(d('<a target="_blank" tabindex="-1"></a>').attr("href", Na).text(x))).append(d("<blockquote " + I + "></blockquote>").text(p || "FAILED")).append(l));
 ++S === Q && (g && g.dialog("option", "title", u("Suggested translations") + " — " + m.label), 
 N += S, y.attr("disabled") && y.attr("disabled", !1));
-0 === O && l.focus();
+0 === O && l.trigger("focus");
 }
 function e(l) {
 const p = d('<div class="loco-api loco-api-loading"></div>').text("Calling " + l + " ...");
@@ -486,7 +486,7 @@ a !== c && (H.style.height = String(c) + "px", a = c);
 };
 }();
 Da();
-d(C).resize(Da);
+d(C).on("resize", Da);
 H.innerHTML = "";
 var f = k.po.ed.init(H).localise(Za);
 k.po.kbd.init(f).add("save", K ? Pa : ka).add("hint", E && K && ta || ka).enable("copy", "clear", "enter", "next", "prev", "fuzzy", "save", "invis", "hint");
