@@ -43,7 +43,7 @@ d(this).hide().find("table").remove();
 d("#loco-conf > div").each(function(a, b) {
 g(d(b).find("a.icon-del"), a);
 });
-d("#loco-add-butt").attr("disabled", !1).on("click", function(a) {
+d("#loco-add-butt").prop("disabled", !1).on("click", function(a) {
 a.preventDefault();
 k();
 return !1;

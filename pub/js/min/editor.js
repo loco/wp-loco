@@ -98,7 +98,9 @@ U = null;
 W && W.remove();
 L = W = null;
 var c = d('<div><div class="loco-loading"></div></div>').dialog({
-dialogClass: "loco-modal loco-modal-no-close",
+classes: {
+"ui-dialog": "ui-corner-all loco-modal loco-modal-no-close"
+},
 appendTo: "#loco-admin.wrap",
 title: "Loading..",
 modal: !0,
@@ -118,7 +120,9 @@ function fa(a, b) {
 b = d(b);
 b.attr("id", a);
 b.dialog({
-dialogClass: "loco-modal",
+classes: {
+"ui-dialog": "ui-corner-all loco-modal"
+},
 appendTo: "#loco-admin.wrap",
 title: b.attr("title"),
 modal: !0,
@@ -248,7 +252,7 @@ l.attr("accesskey", va);
 l.text(wa);
 xa && xa.replaceWith(d('<div class="loco-api loco-api-result loco-api-' + J + '"></div>').append(d('<div class="loco-api-credit">Translated by </div>').append(d('<a target="_blank" tabindex="-1"></a>').attr("href", Na).text(x))).append(d("<blockquote " + I + "></blockquote>").text(p || "FAILED")).append(l));
 ++S === Q && (g && g.dialog("option", "title", u("Suggested translations") + " — " + m.label), 
-N += S, y.attr("disabled") && y.attr("disabled", !1));
+N += S, y.prop("disabled") && y.prop("disabled", !1));
 0 === O && l.trigger("focus");
 }
 function e(l) {
@@ -297,7 +301,7 @@ X = {};
 R = {};
 S = 0;
 F = r.source(null, l.target.selectedIndex);
-y.attr("disabled", "true");
+y.prop("disabled", !0);
 n(F);
 })) : y = d('<blockquote lang="en"></blockquote>').text(F);
 let N = 99, g = (W || (W = fa("loco-apis-hint", "<div></div>"))).html("").append(d('<div class="loco-api"><p>Source text:</p></div>').append(y)).dialog("option", "title", u("Loading suggestions") + "...").off("dialogclose").on("dialogclose", h).dialog("open");

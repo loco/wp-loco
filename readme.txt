@@ -3,7 +3,7 @@ Contributors: timwhitlock
 Tags: translation, language, multilingual, l10n, i18n
 Requires at least: 6.6
 Requires PHP: 7.4
-Tested up to: 7.1.5
+Tested up to: 7.2
 Stable tag: 2.8.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -103,7 +103,7 @@ We don't collect your data or track you. See the [plugin privacy notice](https:/
 
 = 2.8.11 =
 * jQuery migrations
-* Bumped WordPress compatibility to 7.1.5
+* Bumped WordPress compatibility to 7.2 (RC5)
 
 = 2.8.10 =
 * Fixed bug in nonce refresh.
