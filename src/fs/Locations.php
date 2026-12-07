@@ -301,7 +301,7 @@ class Loco_fs_Locations extends ArrayObject {
         $paths = [ trailingslashit($path) ];
         // add the real path if differs. Note that under some PHP versions this may trigger E_WARNING
         $real = realpath($path);
-        if( $real && $real !== $path ){
+        if( $real && ( $real = Loco_fs_File::abs($real) ) !== $path ){
             $paths[] = trailingslashit($real);
         }
         return $paths;

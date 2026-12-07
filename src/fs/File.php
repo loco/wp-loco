@@ -36,6 +36,11 @@ class Loco_fs_File {
      */
     public static function abs( string $path ):string {
         if( '' !== $path ){
+            // normalize path separators with exception for a network root "\\"
+            if( '\\\\' === substr($path,0,2) ){
+                return '\\\\'.substr( self::abs( '/'.self::slashes( substr($path,2) ) ), 1 );
+            }
+            $path = self::slashes($path);
             $chr1 = substr($path,0,1);
             // absolute path if starts "/"
             if( '/' === $chr1 ){
@@ -48,11 +53,12 @@ class Loco_fs_File {
                 }
                 return $path;
             }
-            // Windows drive path if "X:" or network path if "\\"
+            // Windows drive path if "X:", collapsed as per the root "/" path above.
             $chr2 = substr($path,1,1) ?: '';
             if( '' !== $chr2 ){
-                if( ':' === $chr2 ||  ( '\\' === $chr1 && '\\' === $chr2 ) ){
-                    return strtoupper($chr1).$chr2.strtr( substr($path,2), '\\', '/' );
+                if( ':' === $chr2 ){
+                    $path = substr($path,2);
+                    return strtoupper($chr1).$chr2.( '' === $path ? '' : self::abs( '/'.ltrim($path,'/') ) );
                 }
                 // Check that relative isn't some other file wrapper uri.
                 if( preg_match('!^([^/:]+)://!',$path,$r) ){
@@ -67,6 +73,14 @@ class Loco_fs_File {
         }
         // else path is relative, so return falsy string
         return '';
+    }
+
+
+    /**
+     * Convert Windows path separators to forward slashes.
+     */
+    private static function slashes( string $path ):string {
+        return strtr( $path, '\\', '/' );
     }
 
 
@@ -110,6 +124,7 @@ class Loco_fs_File {
             $this->rel = false;
         }
         else {
+            $path = self::slashes($path);
             $this->rel = true;
         }
         if( $path !== $this->path ){
@@ -446,13 +461,13 @@ class Loco_fs_File {
             }
             if( '..' === $s ){
                 $popped = array_pop($b);
+                // popping the leading "" or "X:" marker means traversing above the root of an absolute path
+                if( '' === $popped || ( [] === $b && is_string($popped) && preg_match('/^[A-Z]:$/i',$popped) ) ){
+                    throw new Loco_error_Exception('Invalid path: '.$path);
+                }
                 // a preceding path segment is absorbed by the parent reference
                 if( '' !== (string) $popped && '..' !== $popped ){
                     continue;
-                }
-                // popping the leading "" marker means traversing above the root of an absolute path
-                if( '' === $popped ){
-                    throw new Loco_error_Exception('Invalid path: '.$path);
                 }
                 // else nothing to absorb in a relative path; retain ".." for deferred resolution
             }

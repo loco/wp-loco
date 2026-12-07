@@ -104,6 +104,7 @@ We don't collect your data or track you. See the [plugin privacy notice](https:/
 = 2.8.11 =
 * jQuery migrations
 * Bumped WordPress compatibility to 7.2 (RC5)
+* Windows path separator fix. Thanks Shuibao Xiao
 
 = 2.8.10 =
 * Fixed bug in nonce refresh.

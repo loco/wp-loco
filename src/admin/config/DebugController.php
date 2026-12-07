@@ -78,12 +78,9 @@ class Loco_admin_config_DebugController extends Loco_admin_config_BaseController
         if( extension_loaded('xdebug') ){
             $versions['PHP'] .= ' + Xdebug '. phpversion('xdebug');
         }
-
         // byte code cache (currently only checking for Zend OPcache)
-        if( function_exists('opcache_get_configuration') && ini_get('opcache.enable') ){
-            $info = opcache_get_configuration();
-            $vers = $info['version'];
-            $versions[ $vers['opcache_product_name'] ] = ' '.$vers['version'];
+        if( function_exists('opcache_get_configuration') ){
+            $versions['OPcache'] = ini_get('opcache.enable') ? 'enabled' : 'disabled';
         }
         
         // utf8 / encoding:
