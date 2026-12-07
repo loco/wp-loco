@@ -29,9 +29,8 @@ abstract class Loco_mvc_AjaxController extends Loco_mvc_Controller {
 
     /**
      * Get posted data and validate nonce in the process
-     * @return Loco_mvc_PostParams
      */
-    protected function validate(){
+    protected function validate():Loco_mvc_PostParams {
         $route = $this->input['route'];
         if( ! $this->checkNonce($route) ){
             throw new Loco_error_Exception( sprintf('Ajax %s action requires postdata with nonce',$route) );

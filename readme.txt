@@ -101,6 +101,9 @@ We don't collect your data or track you. See the [plugin privacy notice](https:/
 
 == Changelog ==
 
+= 2.8.12 =
+* Nonce refresh filters invalid Ajax routes, Thanks Michal Kedzior
+
 = 2.8.11 =
 * jQuery migrations
 * Bumped WordPress compatibility to 7.2 (RC5)
@@ -643,7 +646,7 @@ We don't collect your data or track you. See the [plugin privacy notice](https:/
 
 == Upgrade Notice ==
 
-= 2.8.11 =
+= 2.8.12 =
 * Various improvements and bug fixes
 
 

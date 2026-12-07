@@ -192,13 +192,17 @@ class Loco_hooks_AdminHooks extends Loco_hooks_Hookable {
      * heartbeat_received filter callback 
      */
     public function filter_heartbeat_received( ?array $response = null, ?array $data = null ){
-        if( is_array($data) && array_key_exists('loco-translate',$data) ){
+        // We'll check basic permissions here, but Loco_mvc_Controller::auth() will always be consulted in addition to nonce validation.
+        if( is_array($data) && array_key_exists('loco-translate',$data) && current_user_can('loco_admin') ){
             $nonces = $data['loco-translate']['nonces'] ?? null;
             if( is_array($nonces) && $nonces ){
                 foreach( $nonces as $action => $value ){
+                    // Verify the action maps to a valid Ajax route. This is the only use case for nonce refresh via this hook.
+                    if( ! Loco_mvc_AjaxRouter::routeExists($action) ){
+                        continue;
+                    }
                     // Refresh nonce if it's either expired, or in its second tick.
-                    // Ajax controllers check user permissions before nonce is checked.
-                    if( 1 !== wp_verify_nonce($value,$action) ){
+                    if( ! is_string($value) || 1 !== wp_verify_nonce($value,$action) ){
                         $nonces[$action] = wp_create_nonce($action);
                     }
                 }

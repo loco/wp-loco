@@ -101,7 +101,7 @@ abstract class Loco_mvc_Controller extends Loco_hooks_Hookable {
      * @param string $action action for passing to wp_verify_nonce
      * @return bool true if data has been posted and nonce is valid
      */
-    public function checkNonce( $action ){
+    public function checkNonce( string $action ):bool {
         $posted = false;
         $name = 'loco-nonce';
         if( isset($_REQUEST[$name]) ){

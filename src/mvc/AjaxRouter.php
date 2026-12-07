@@ -70,6 +70,11 @@ class Loco_mvc_AjaxRouter extends Loco_hooks_Hookable {
     }
 
 
+    public static function routeExists( string $route ):bool {
+        return preg_match('/^[-_a-z0-9]+$/i',$route) && class_exists( self::routeToClass($route) );
+    }
+
+
     /**
      * Common ajax hook for all Loco admin JSON requests
      * Note that tests call renderAjax directly.
