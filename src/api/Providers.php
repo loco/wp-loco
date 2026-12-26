@@ -34,16 +34,16 @@ abstract class Loco_api_Providers {
      */
     public static function redacted():array {
         $apis = [];
-        foreach( self::builtin() as $a ){
-            if( ! array_key_exists('cors',$a) ){
-                $authed = (bool) $a['key'];
+        foreach( self::export() as $a ){
+            if( ! ( $a['cors']??false ) ){
+                $authed = (bool) ( $a['key']??'' );
                 $a = array_intersect_key( $a, ['id'=>'','name'=>'','url'=>''] );
                 // dummy key must be present, so we know the api is available.
                 $a['key'] = $authed ? 'REDACTED' : '';
             }
             $apis[] = $a;
         }
-        return apply_filters( 'loco_api_providers', $apis );
+        return $apis;
     }
 
 
