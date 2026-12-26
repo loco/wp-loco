@@ -4,6 +4,14 @@
  */
 abstract class Loco_admin_config_BaseController extends Loco_mvc_AdminController {
 
+    /**
+     * {@inheritdoc}
+     * All plugin configuration is privileged, unless a screen explicitly opts out.
+     */
+    protected function requiredCaps():array {
+        return ['loco_admin','manage_options'];
+    }
+
 
     /**
      * {@inheritdoc}

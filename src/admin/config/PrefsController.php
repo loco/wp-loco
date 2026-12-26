@@ -4,6 +4,14 @@
  */
 class Loco_admin_config_PrefsController extends Loco_admin_config_BaseController {
 
+    /**
+     * {@inheritdoc}
+     * Users with standard Loco access may edit their own preferences.
+     */
+    protected function requiredCaps():array {
+        return ['loco_admin'];
+    }
+
 
     /**
      * {@inheritdoc}

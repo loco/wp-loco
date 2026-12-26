@@ -103,6 +103,7 @@ We don't collect your data or track you. See the [plugin privacy notice](https:/
 
 = 2.8.12 =
 * Nonce refresh filters invalid Ajax routes, Thanks Michal Kedzior
+* Fixed admin menu routing loophole, Thanks Aaron - WellKnown (wellknown.info)
 
 = 2.8.11 =
 * jQuery migrations

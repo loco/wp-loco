@@ -63,21 +63,32 @@ abstract class Loco_mvc_Controller extends Loco_hooks_Hookable {
     
 
     /**
+     * Get all capabilities the current user must have to access this controller.
+     * @return string[]
+     */
+    protected function requiredCaps():array {
+        return ['loco_admin'];
+    }
+
+
+    /**
      * Default authorization check
-     * @return Loco_mvc_Controller|void
+     * @return Loco_mvc_Controller
      */
     final public function auth(){
         if( ! is_user_logged_in() ){
             // WordPress should render a sign-in screen if no session, but not via ajax.
             wp_die( __("You are not logged in",'loco-translate'), 401 );
         }
-        // default capability check. WordPress will further prevent access via menu hooks. e.g. settings.
-        if( current_user_can('loco_admin') ){
-            return $this;
+        // Menu hooks must not be relied on for access control, because the same controller may be routable via another page.
+        foreach( $this->requiredCaps() as $cap ){
+            if( ! current_user_can($cap) ){
+                // Emulate permission denied screen as performed in wp-admin/admin.php
+                do_action( 'admin_page_access_denied' );
+                wp_die( __( "Sorry, you are not allowed to access this page."), 403 );
+            }
         }
-        // Emulate permission denied screen as performed in wp-admin/admin.php
-        do_action( 'admin_page_access_denied' );
-        wp_die( __( "Sorry, you are not allowed to access this page."), 403 );
+        return $this;
     }
 
 

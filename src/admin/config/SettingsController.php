@@ -97,9 +97,9 @@ class Loco_admin_config_SettingsController extends Loco_admin_config_BaseControl
                     Loco_fs_Locations::clear();
                     Loco_fs_Locations::getBaseDirs();
                     Loco_fs_Locations::getWriteDirs();
-                    //
-                    $opts->persist();
+                    // grant performs its own checks, so must succeed before anything is saved
                     self::grant( $post->getArrayProp('caps') );
+                    $opts->persist();
                     // updates complete
                     Loco_error_AdminNotices::success( __('Settings saved','loco-translate') );
                     // remove saved params from session if persistent options unset

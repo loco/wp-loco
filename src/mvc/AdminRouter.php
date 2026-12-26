@@ -164,51 +164,52 @@ class Loco_mvc_AdminRouter extends Loco_hooks_Hookable {
      * Abstracted from initPage so we can validate routes in self::generate
      */
     private static function pageToClass( string $page, string $action, array &$args ):string {
+        // Keys are "{page}" or "{page}_{action}". Only the page part is subject to WordPress menu hooks.
         $routes =  [
             '' => 'Root',
             'debug' => 'Debug',
             // site-wide plugin configurations
             'config' => 'config_Settings',
-            'config-apis' => 'config_Apis',
-            'config-user' => 'config_Prefs',
-            'config-debug' => 'config_Debug',
-            'config-version' => 'config_Version',
+            'config_apis' => 'config_Apis',
+            'config_user' => 'config_Prefs',
+            'config-user' => 'config_Prefs', // <- own menu page, for users without manage_options
+            'config_debug' => 'config_Debug',
+            'config_version' => 'config_Version',
             // bundle type listings
             'theme'  => 'list_Themes',
             'plugin' => 'list_Plugins',
             'core'   => 'list_Core',
             'lang'   => 'list_Locales',
             // bundle level views
-            '{type}-view' => 'bundle_View',
-            '{type}-conf' => 'bundle_Conf',
-            '{type}-setup' => 'bundle_Setup',
-            'lang-view' => 'bundle_Locale',
+            '{type}_view' => 'bundle_View',
+            '{type}_conf' => 'bundle_Conf',
+            '{type}_setup' => 'bundle_Setup',
+            'lang_view' => 'bundle_Locale',
             // file initialization
-            '{type}-msginit' => 'init_InitPo',
-            '{type}-xgettext' => 'init_InitPot',
-            '{type}-upload' => 'init_Upload',
+            '{type}_msginit' => 'init_InitPo',
+            '{type}_xgettext' => 'init_InitPot',
+            '{type}_upload' => 'init_Upload',
             // file resource views
-            '{type}-file-view' => 'file_View',
-            '{type}-file-edit' => 'file_Edit',
-            '{type}-file-info' => 'file_Info',
-            '{type}-file-head' => 'file_Head',
-            '{type}-file-diff' => 'file_Diff',
-            '{type}-file-move' => 'file_Move',
-            '{type}-file-delete' => 'file_Delete',
+            '{type}_file-view' => 'file_View',
+            '{type}_file-edit' => 'file_Edit',
+            '{type}_file-info' => 'file_Info',
+            '{type}_file-head' => 'file_Head',
+            '{type}_file-diff' => 'file_Diff',
+            '{type}_file-move' => 'file_Move',
+            '{type}_file-delete' => 'file_Delete',
             // test routes that don't actually exist
-            'test-no-class' => 'test_NonExistentClass',
+            'test_no-class' => 'test_NonExistentClass',
         ];
-        if( ! $page ){
-            $page = $action;
-        }
-        else if( $action ){
-            $page .= '-'. $action;
-        }
-        $args['_route'] = $page;
-        // tokenize path arguments
-        if( $page && preg_match('/^(plugin|theme|core)-/', $page, $r ) ){
-            $args['type'] = $r[1];
-            $page = substr_replace( $page, '{type}', 0, strlen($r[1]) );
+        // external route name is hyphenated, as accepted by self::generate
+        $args['_route'] = '' === $action ? $page : ltrim($page.'-'.$action,'-');
+        // separator is always added before an action, even if page is empty (root)
+        if( '' !== $action ){
+            // tokenize path arguments
+            if( preg_match('/^(?:plugin|theme|core)$/', $page ) ){
+                $args['type'] = $page;
+                $page = '{type}';
+            }
+            $page .= '_'.$action;
         }
         if( isset($routes[$page]) ){
             return 'Loco_admin_'.$routes[$page].'Controller';
